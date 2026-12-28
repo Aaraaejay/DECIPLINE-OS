@@ -1,0 +1,10 @@
+{
+  "name": "Discipline OS",
+  "short_name": "Discipline OS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050607",
+  "theme_color": "#050607",
+  "description": "Offline personal command centre for study, fitness, nutrition, sleep and habits.",
+  "icons": []
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050607">
+<title>Discipline OS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#050607;--panel:#101215;--panel2:#171a1f;--line:#252a31;--text:#f3f5f7;--muted:#929aa5;--accent:#c6d0dc;--green:#9bd7b2;--red:#e8a0a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:82px}
+header{padding:24px 18px 12px;max-width:900px;margin:auto} .eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--muted);font-weight:700}
+h1{font-size:27px;letter-spacing:1px;margin:5px 0 3px}h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:12px}.wrap{max-width:900px;margin:auto;padding:8px 16px 28px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0b0d0f;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 3px;min-width:48px}.nav button b{display:block;font-size:19px;font-weight:500;margin-bottom:2px}.nav button.active{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.metric{font-size:26px;font-weight:650;letter-spacing:-1px}.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted);font-size:11px}
+button,.btn{background:#d7dee7;color:#101317;border:0;border-radius:10px;padding:10px 13px;font-weight:650;font-size:13px;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button.danger{background:#3a2022;color:#ffcaca}
+input,select,textarea{width:100%;background:#090b0d;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;margin:5px 0 10px}
+label{font-size:12px;color:var(--muted);display:block;margin-top:7px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.bar{height:8px;border-radius:9px;background:#292e35;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:#aebdce;width:0}
+.check{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #20242a}.check input{width:18px;height:18px;margin:0;accent-color:#bfcbd9}
+.item{padding:11px 0;border-bottom:1px solid #20242a}.item:last-child{border:0}
+.bigscore{font-size:38px;font-weight:700;letter-spacing:-2px}.section{display:none}.section.active{display:block}
+small{color:var(--muted)}.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+footer{text-align:center;color:#69717c;font-size:10px;padding:15px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{position:sticky;top:0;bottom:auto;justify-content:center;gap:25px;border-bottom:1px solid var(--line);border-top:0}.nav button{font-size:12px}.nav button b{display:inline;margin-right:5px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">PERSONAL COMMAND CENTRE · 2027</div><h1>DISCIPLINE OS</h1><div class="sub" id="todayLine">Build consistency. One day at a time.</div></header>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-tab="home"><b>⌂</b>Today</button><button data-tab="study"><b>▤</b>Study</button><button data-tab="fitness"><b>◈</b>Fitness</button><button data-tab="nutrition"><b>＋</b>Nutrition</button><button data-tab="habits"><b>✓</b>Habits</button><button data-tab="more"><b>☾</b>More</button>
+</nav>
+<main class="wrap">
+<section id="home" class="section active">
+<div class="card"><div class="row"><div><div class="eyebrow">DAILY DISCIPLINE SCORE</div><div class="bigscore" id="score">0<span class="muted" style="font-size:17px">/100</span></div></div><span class="pill" id="scoreLabel">Start today</span></div><div class="bar"><span id="scoreBar"></span></div><small>Based on habits you complete below.</small></div>
+<div class="grid">
+<div class="card"><div class="sub">STUDY TIME</div><div class="metric" id="homeStudy">0h 0m</div><small>Today's focused time</small></div>
+<div class="card"><div class="sub">WORKOUTS</div><div class="metric" id="homeWorkout">0</div><small>Sessions logged today</small></div>
+<div class="card"><div class="sub">PROTEIN</div><div class="metric" id="homeProtein">0 g</div><small>Today's recorded intake</small></div>
+</div>
+<div class="card"><div class="row"><h2>Today's checklist</h2><span class="pill" id="habitCount">0/7</span></div><div id="homeHabits"></div></div>
+<div class="card"><div class="row"><h2>Quick actions</h2></div><div class="actions"><button onclick="showTab('study')">Log study</button><button class="secondary" onclick="showTab('fitness')">Log workout</button><button class="secondary" onclick="showTab('nutrition')">Log food</button></div></div>
+</section>
+<section id="study" class="section">
+<div class="card"><h2>Study tracker</h2><div class="grid"><div><label>Focused minutes</label><input id="studyMinutes" type="number" min="1" placeholder="e.g. 50"></div><div><label>Subject / activity</label><input id="studySubject" placeholder="Medicine, QBank..."></div></div><label>Notes (optional)</label><input id="studyNote" placeholder="Topic, questions completed..."><button onclick="addStudy()">Save study session</button></div>
+<div class="card"><div class="row"><h2>Today's study</h2><span class="pill" id="studyTotal">0 minutes</span></div><div id="studyList" class="empty">No sessions logged yet.</div></div>
+<div class="card"><h2>Study target</h2><label>Daily focused study target (hours)</label><input id="studyTarget" type="number" min="1" max="16" value="8"><button class="secondary" onclick="saveTarget()">Save target</button></div>
+</section>
+<section id="fitness" class="section">
+<div class="card"><h2>Workout log</h2><label>Workout / session</label><input id="workoutName" placeholder="Push day, Pull day, walk..."><div class="grid"><div><label>Duration (minutes)</label><input id="workoutDuration" type="number" min="1" placeholder="60"></div><div><label>Type</label><select id="workoutType"><option>Strength</option><option>Walking</option><option>Running</option><option>Mobility</option><option>Other</option></select></div></div><label>Exercises / notes</label><textarea id="workoutNotes" rows="2" placeholder="Bench press 3×8, incline DB press..."></textarea><button onclick="addWorkout()">Save workout</button></div>
+<div class="card"><h2>Body measurements</h2><div class="grid"><div><label>Weight (kg)</label><input id="weight" type="number" step=".1" placeholder="e.g. 88.8"></div><div><label>Waist (inches)</label><input id="waist" type="number" step=".1" placeholder="Optional"></div></div><button onclick="addMeasurement()">Save measurement</button><div id="measurementList" class="empty">No measurements recorded.</div></div>
+<div class="card"><h2>Recent workouts</h2><div id="workoutList" class="empty">No workouts logged yet.</div></div>
+</section>
+<section id="nutrition" class="section">
+<div class="card"><h2>Daily nutrition</h2><div class="grid"><div><label>Calories (kcal)</label><input id="calories" type="number" min="0" placeholder="e.g. 1700"></div><div><label>Protein (g)</label><input id="protein" type="number" min="0" placeholder="e.g. 150"></div><div><label>Carbs (g)</label><input id="carbs" type="number" min="0" placeholder="e.g. 170"></div><div><label>Fat (g)</label><input id="fat" type="number" min="0" placeholder="e.g. 55"></div><div><label>Water (litres)</label><input id="water" type="number" step=".1" min="0" placeholder="e.g. 2.5"></div></div><button onclick="saveNutrition()">Save today's totals</button></div>
+<div class="card"><h2>Today's recorded intake</h2><div class="grid"><div><small>Calories</small><div class="metric" id="nCal">0</div></div><div><small>Protein</small><div class="metric" id="nPro">0g</div></div><div><small>Water</small><div class="metric" id="nWater">0L</div></div></div><small>Enter updated daily totals when you want to revise your log.</small></div>
+</section>
+<section id="habits" class="section">
+<div class="card"><h2>Daily habits</h2><div class="sub">Default checklist — change names to fit your routine.</div><div id="habitEditor"></div><div class="actions" style="margin-top:12px"><button class="secondary" onclick="resetHabits()">Reset today's checks</button><button class="secondary" onclick="editHabits()">Edit habit names</button></div></div>
+<div class="card"><h2>Sleep log</h2><div class="grid"><div><label>Bedtime</label><input id="bedtime" type="time" value="22:00"></div><div><label>Wake time</label><input id="waketime" type="time" value="05:30"></div></div><button onclick="saveSleep()">Save sleep schedule</button><div id="sleepStatus" class="sub" style="margin-top:10px"></div></div>
+</section>
+<section id="more" class="section">
+<div class="card"><h2>Journal</h2><label>Daily reflection</label><textarea id="journal" rows="5" placeholder="What went well? What needs improvement? What is tomorrow's priority?"></textarea><button onclick="saveJournal()">Save reflection</button><div id="journalStatus" class="sub" style="margin-top:8px"></div></div>
+<div class="card"><h2>Progress & data</h2><p class="sub">Your records are stored on this device in this browser. Export a backup regularly, especially before resetting the phone or clearing browser data.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></div>
+<div class="card"><h2>App settings</h2><label>Daily study target (hours)</label><div id="targetDisplay" class="sub">8 hours</div><p class="sub">Discipline OS does not require an account, subscription or internet connection after installation. Keep your exported backup somewhere safe.</p><button class="danger" onclick="clearAll()">Delete all app data</button></div>
+</section>
+<footer>DISCIPLINE OS · LOCAL-FIRST · NO SUBSCRIPTION · YOUR DATA STAYS ON THIS DEVICE</footer>
+</main>
+<script>
+const KEY='disciplineOS_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const defaults=()=>({habits:['Wake up on time','Morning walk / cardio','Complete study target','Revise / solve questions','Workout or active recovery','Follow nutrition plan','Sleep on time'],checks:{},study:[],workouts:[],measurements:[],nutrition:{},sleep:{},journal:{},studyTarget:8});
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){return defaults()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function dayChecks(){return db.checks[today()]||(db.checks[today()]=[])}
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='more')document.getElementById('targetDisplay').textContent=db.studyTarget+' hours'}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('todayLine').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleHabit(i,on){let a=dayChecks();db.checks[today()]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}
+function habitHTML(container){let done=dayChecks();document.getElementById(container).innerHTML=db.habits.map((h,i)=>`<label class="check"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${esc(h)}</span></label>`).join('')}
+function addStudy(){let m=+studyMinutes.value;if(!m||m<1)return alert('Enter study minutes.');db.study.push({date:today(),minutes:m,subject:studySubject.value||'Study',note:studyNote.value});studyMinutes.value='';studySubject.value='';studyNote.value='';save()}
+function addWorkout(){if(!workoutName.value.trim())return alert('Enter a session name.');db.workouts.push({date:today(),name:workoutName.value,duration:+workoutDuration.value||0,type:workoutType.value,notes:workoutNotes.value});workoutName.value='';workoutDuration.value='';workoutNotes.value='';save()}
+function addMeasurement(){if(!weight.value&&!waist.value)return alert('Enter weight or waist.');db.measurements.push({date:today(),weight:weight.value?+weight.value:null,waist:waist.value?+waist.value:null});weight.value='';waist.value='';save()}
+function saveNutrition(){db.nutrition[today()]={calories:+calories.value||0,protein:+protein.value||0,carbs:+carbs.value||0,fat:+fat.value||0,water:+water.value||0};save()}
+function saveTarget(){db.studyTarget=Math.max(1,Math.min(16,+studyTarget.value||8));save();alert('Study target saved.')}
+function saveSleep(){db.sleep[today()]={bedtime:bedtime.value,waketime:waketime.value};save();sleepStatus.textContent='Saved for today.'}
+function saveJournal(){db.journal[today()]=journal.value;journalStatus.textContent='Reflection saved on this device.';save()}
+function resetHabits(){db.checks[today()]=[];save()}
+function editHabits(){let raw=prompt('Enter up to 10 habit names, one per line:',db.habits.join('\n'));if(raw===null)return;let arr=raw.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,10);if(arr.length){db.habits=arr;db.checks[today()]=[];save()}}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='discipline-os-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.habits||!x.checks)throw 0;db=x;save();alert('Backup imported.')}catch(err){alert('That backup file could not be read.')}};r.readAsText(f);e.target.value=''}
+function clearAll(){if(confirm('Permanently delete all Discipline OS data on this device? Export a backup first.')){localStorage.removeItem(KEY);db=defaults();save()}}
+function render(){
+let st=db.study.filter(x=>x.date===today()),mins=st.reduce((a,x)=>a+x.minutes,0),w=db.workouts.filter(x=>x.date===today()),n=db.nutrition[today()]||{},done=dayChecks().length;
+homeStudy.textContent=Math.floor(mins/60)+'h '+mins%60+'m';homeWorkout.textContent=w.length;homeProtein.textContent=(n.protein||0)+' g';
+let score=Math.round((done/Math.max(1,db.habits.length))*100);document.getElementById('score').innerHTML=score+'<span class="muted" style="font-size:17px">/100</span>';scoreBar.style.width=score+'%';scoreLabel.textContent=score===100?'Excellent consistency':score>=60?'Good progress':score?'Keep going':'Start today';habitCount.textContent=done+'/'+db.habits.length;
+habitHTML('homeHabits');habitHTML('habitEditor');
+studyTotal.textContent=mins+' minutes';studyList.innerHTML=st.length?st.slice().reverse().map(x=>`<div class="item"><b>${esc(x.subject)}</b> · ${x.minutes} min<br><small>${esc(x.note||'')}</small></div>`).join(''):'No sessions logged yet.';
+workoutList.innerHTML=db.workouts.length?db.workouts.slice(-8).reverse().map(x=>`<div class="item"><b>${esc(x.name)}</b> · ${esc(x.type)} · ${x.duration} min<br><small>${esc(x.date)} · ${esc(x.notes||'')}</small></div>`).join(''):'No workouts logged yet.';
+measurementList.innerHTML=db.measurements.length?db.measurements.slice(-8).reverse().map(x=>`<div class="item">${x.date} · ${x.weight??'—'} kg · waist ${x.waist??'—'} in</div>`).join(''):'No measurements recorded.';
+nCal.textContent=n.calories||0;nPro.textContent=(n.protein||0)+'g';nWater.textContent=(n.water||0)+'L';
+studyTarget.value=db.studyTarget;targetDisplay.textContent=db.studyTarget+' hours';
+}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

@@ -71,3 +71,12 @@ Deployment:
 5. Export another backup after successful verification.
 
 Service worker cache: discipline-os-v14.
+
+
+Version 2.7.2 — Navigation polish
+- Replaced the Study bottom-navigation emoji with a crisp single-book outline icon. Kept the Fitness dumbbell and Nutrition icon as approved.
+- Replaced More section emoji markers with consistent line-art icons.
+- Reordered More sections: Targets, Progress, Daily Habits, Sleep Log, Daily Note, Connected Data Sources, Backup & Data.
+- Sleep Log remains inside More; no Today shortcut added.
+- Preserved localStorage key disciplineOS_v1 and all existing records.
+- Service-worker cache updated to discipline-os-v15.

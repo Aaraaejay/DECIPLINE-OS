@@ -21,3 +21,10 @@ Deployment:
 5. Export another backup after successful verification.
 
 Service worker cache is incremented to discipline-os-v10.
+
+
+Version 2.6.1 — Accuracy & Refinement
+- Unified the daily discipline score calculation across Today, Progress, calendar, and historical details.
+- The shared score uses Habits 40%, Study 40%, and Protein target 20%. Workout records remain visible in fitness and history but do not alter the discipline score.
+- Existing local records and the localStorage key are preserved. No historical records are rewritten.
+- Service-worker cache updated to v11.

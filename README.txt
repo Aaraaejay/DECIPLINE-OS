@@ -1,26 +1,16 @@
-DISCIPLINE OS 2.1 — UPDATE PACKAGE
+DISCIPLINE OS 2.2 UPDATE
 
-WHAT'S NEW
-- Training split is now a compact collapsible section, reducing scrolling.
-- Choose Push, Pull, Legs, Upper or Lower inside the expanded training section.
-- Edit training-day names (3–7 days) and customize each day's exercise list.
-- Existing exercise sets, previous performance and workout history remain supported.
-- New daily activity dashboard: steps, distance, active duration and average pace.
-- Manual activity entry is available until a verified device integration is implemented.
-- Daily dashboard now includes a step target (default 10,000), editable in More.
-- History includes average steps for the selected period and activity in each date's detail.
-- Exports are tagged with backupVersion and appVersion metadata.
-- Import remains compatible with the older 2.0 JSON backup structure and preserves existing records.
-- Service worker cache version updated for the new release.
+This update adds workout history details, training analytics (logged set volume and heaviest logged sets), and a weight trend with weekly averages and an editable target weight.
 
-IMPORTANT
-- Keep the existing GitHub Pages repository and URL. Upload these files into the repository root, replacing files with the same names.
-- Do not uninstall the installed app or clear Chrome/site storage.
-- Export a fresh 2.0 backup before updating and keep it outside the phone.
-- After publishing, open the site once in Chrome with ?v=2.1 and verify the new version before reopening the installed app.
-- The PWA currently does not automatically read Android Health Connect, Google Fit, NoiseFit or Strava. The activity fields are manual in this release; automatic integration requires a verified supported bridge/native component.
+INSTALLATION
+1. Export a fresh backup from your current Discipline OS 2.1 app and keep it safe.
+2. Upload all six files in this ZIP to the ROOT of your existing GitHub repository, replacing files with the same names.
+3. Commit the changes and wait for GitHub Pages deployment to succeed.
+4. Open the published app and verify your existing records before continuing.
 
-DATA
-- Uses the same localStorage key: disciplineOS_v1.
-- Existing 2.0 records remain in the same local data store.
-- New fields are additive: stepTarget, activities, splitDays, backupVersion/appVersion in exported backups.
+DATA SAFETY
+- The localStorage key remains disciplineOS_v1; the app uses the same on-device data store.
+- Existing workout records remain readable. Older workout records without set details will still appear in history, but cannot contribute missing set-level volume or PR data.
+- No automatic cloud sync or wearable integration is added.
+- Never clear site data or uninstall the app as part of this update.
+- Export backups regularly.

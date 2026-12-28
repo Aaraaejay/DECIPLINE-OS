@@ -90,3 +90,11 @@ Version 2.7.2 — Navigation polish
 - Rings preview input as it is entered; over-target values complete the ring and show a red overrun arc.
 - Nutrition trend graph keeps one distinct series per metric, with point markers for clarity.
 - Existing local data key and historical records are preserved. Service-worker cache v16.
+
+
+2.8.0 — Intelligence & Insights
+- Nutrition trend series now use their own metric colors across every point and connecting line: calories orange, protein green, carbohydrates purple, and fat red.
+- Added a data-grounded Intelligence & Insights panel to Progress, summarising study time, workout days, average logged calories/protein against targets, and discipline score for the selected period.
+- Existing daily subject-wise Study Intelligence remains on the Study page; the weekly study-hours trend remains in Progress only.
+- Insights are calculated from existing records and show an empty state when data is insufficient; no historical records are fabricated or rewritten.
+- Preserved localStorage key disciplineOS_v1 and all existing records. Service-worker cache updated to discipline-os-v17. Backup export version updated to 2.8.0.

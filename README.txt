@@ -23,8 +23,34 @@ Deployment:
 Service worker cache is incremented to discipline-os-v10.
 
 
-Version 2.6.1 — Accuracy & Refinement
+Version 2.6.2 — Accuracy & Refinement
 - Unified the daily discipline score calculation across Today, Progress, calendar, and historical details.
 - The shared score uses Habits 40%, Study 40%, and Protein target 20%. Workout records remain visible in fitness and history but do not alter the discipline score.
 - Existing local records and the localStorage key are preserved. No historical records are rewritten.
 - Service-worker cache updated to v11.
+
+2.6.2 refinements: measurement entries retain their selected calendar date and can be added at any interval; removed the duplicate measurement list from Fitness; measurement deletion uses an in-app Discipline OS confirmation dialog.
+
+DISCIPLINE OS 2.7 — VISUAL REDESIGN
+
+This release combines the 2.6.1 score-consistency fix and 2.6.2 measurement refinements with a visual redesign. It preserves the GitHub Pages origin and localStorage key (disciplineOS_v1). Existing user records are retained; no reset or migration is performed.
+
+2.7 changes:
+- Refined AMOLED visual system: deeper black background, clearer card hierarchy, more consistent spacing, typography, borders, gradients and touch feedback.
+- Updated bottom navigation for clearer active-state feedback and improved mobile safe-area spacing.
+- Improved visual consistency across cards, metrics, date selector, forms, charts, accordions and confirmation dialog.
+- Retained the orange fitness/action accent, green completion accent and purple study/chart accent.
+- Preserved the unified discipline score: Habits 40%, Study 40%, Protein target 20%, consistently used by Today, Progress, calendar and historical details.
+- Preserved flexible, date-specific body weight and waist entries. Measurements are stored against the selected entry date and do not require a seven-day interval.
+- Fitness contains measurement entry only; measurement history and trends remain in Progress.
+- Measurement deletion uses the in-app Discipline OS confirmation dialog.
+- Updated export appVersion and backup filename to 2.7.0.
+
+Deployment:
+1. Export a fresh JSON backup from the currently installed app and keep it outside the phone.
+2. Replace the six files in the existing repository root on the same branch.
+3. Keep the same GitHub Pages URL. Do not uninstall the PWA or clear site/app/browser data.
+4. Reopen the installed app and verify Today, Study, Fitness, Nutrition, Progress, More and historical records.
+5. Export another backup after successful verification.
+
+Service worker cache: discipline-os-v13.

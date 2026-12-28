@@ -1,16 +1,17 @@
-DISCIPLINE OS 1.0 — ANDROID INSTALL PACKAGE
+DISCIPLINE OS 1.1 — ANDROID PWA UPDATE
 
-Designed for Samsung Galaxy M31 / Android 12, but works in modern mobile browsers.
+UPLOAD ALL SIX FILES IN THIS FOLDER TO THE ROOT OF YOUR EXISTING GITHUB REPOSITORY, REPLACING THE EXISTING FILES WHEN ASKED:
+- index.html
+- manifest.webmanifest
+- sw.js
+- icon-192.png
+- icon-512.png
+- README.txt (optional)
 
-WHAT'S INCLUDED
-- index.html: complete offline-first dashboard
-- manifest.webmanifest: installable web app metadata
-- sw.js: offline cache service worker
+The update adds proper 192px and 512px app icons, an explicit standalone display mode and scope, and a versioned service worker that updates the app shell and removes the previous cache. Your existing dashboard features and local data model are preserved.
 
-IMPORTANT LIMITATIONS
-- This is a lightweight PWA, not a native APK.
-- To install as a true home-screen app with offline caching, host these files on an HTTPS static host (for example GitHub Pages), open the HTTPS URL in Chrome, then use Chrome menu > Install app / Add to Home screen.
-- Opening index.html directly from Downloads will let you use the dashboard, but PWA installation and service-worker offline caching may not work.
-- Data is stored in that browser's local storage. Export a JSON backup regularly. Clearing Chrome data or factory-resetting the phone can erase app data.
-- This app does not automatically read steps, sleep, notifications, or block other apps. Use Samsung/Android system features for those functions.
-- No account, subscription, advertisements, or paid service is required.
+After GitHub Pages finishes deploying, open the site in Chrome, refresh it, then open Chrome menu. Look for Install app. If it still only offers Add to Home screen, use that option and check whether Chrome offers an install-style shortcut; availability can vary by Chrome version/device.
+
+IMPORTANT: Before updating, use Discipline OS > More > Export backup. This update does not intentionally clear localStorage, but keep a backup. Do not clear site data after installing unless you have exported your records.
+
+This remains a free PWA, not a native APK. It stores records locally in the browser/app origin. Export backups regularly. It does not automatically read health sensors or block other apps.

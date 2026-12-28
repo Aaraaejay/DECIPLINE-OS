@@ -80,3 +80,13 @@ Version 2.7.2 — Navigation polish
 - Sleep Log remains inside More; no Today shortcut added.
 - Preserved localStorage key disciplineOS_v1 and all existing records.
 - Service-worker cache updated to discipline-os-v15.
+
+
+2.7.3 — Study, Fitness & Nutrition refinement
+- Fitness and Nutrition navigation now use outline SVG icons matching Study.
+- Study Intelligence shows subject-wise time for the selected day; weekly focus hours remain only in Progress/History.
+- Workout History is limited to the last 7 days; older workout records remain stored and continue contributing to lifetime analytics.
+- Nutrition goal tiles are replaced by live neon circular progress rings for calories, protein, carbs and fat, using targets from More → Targets.
+- Rings preview input as it is entered; over-target values complete the ring and show a red overrun arc.
+- Nutrition trend graph keeps one distinct series per metric, with point markers for clarity.
+- Existing local data key and historical records are preserved. Service-worker cache v16.

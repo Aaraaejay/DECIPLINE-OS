@@ -53,4 +53,21 @@ Deployment:
 4. Reopen the installed app and verify Today, Study, Fitness, Nutrition, Progress, More and historical records.
 5. Export another backup after successful verification.
 
-Service worker cache: discipline-os-v13.
+2.7.1 visual refinements:
+- Reduced bottom navigation to five destinations: Today, Study, Fitness, Nutrition and More.
+- Moved Progress into More as an expandable section; calendar, trends and history remain available there.
+- Grouped Daily Habits, Sleep Log, Daily Note, Connected Data Sources, Backup & Data, and Targets into expandable More sections.
+- Backup export/import and Delete All App Data are tucked inside Backup & Data rather than exposed on the More landing view.
+- Added section-specific visual identities: warm amber Today, neon violet Study/Pomodoro, emerald Fitness, coral Nutrition, cyan Progress, and neutral graphite More.
+- Increased bottom navigation icon size and added book, dumbbell and nutrition symbols.
+- Removed the generic D/star-like branding mark. The header is intentionally kept clean until the user's custom RAJ monogram is supplied.
+- Preserved the existing localStorage key, all records, and the 2.7.0 data model. Export appVersion is now 2.7.1.
+
+Deployment:
+1. Export a fresh JSON backup from the currently installed app and keep it outside the phone.
+2. Replace the six files in the existing repository root on the same branch.
+3. Keep the same GitHub Pages URL. Do not uninstall the PWA or clear app/site/browser data.
+4. Reopen the installed app and verify the five-item navigation, More expandable sections, Progress charts/calendar, and the neon Pomodoro dial.
+5. Export another backup after successful verification.
+
+Service worker cache: discipline-os-v14.

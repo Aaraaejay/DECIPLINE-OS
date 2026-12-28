@@ -98,3 +98,11 @@ Version 2.7.2 — Navigation polish
 - Existing daily subject-wise Study Intelligence remains on the Study page; the weekly study-hours trend remains in Progress only.
 - Insights are calculated from existing records and show an empty state when data is insufficient; no historical records are fabricated or rewritten.
 - Preserved localStorage key disciplineOS_v1 and all existing records. Service-worker cache updated to discipline-os-v17. Backup export version updated to 2.8.0.
+
+
+2.9.0 — Automation & Focus Mode foundation
+- Added optional locally generated ambient focus audio: soft rain-style filtered noise, white noise, pink noise and brown noise, with volume control. No streaming service or subscription is required.
+- Added focus-session visibility event logging when the Discipline OS page is backgrounded or the screen is locked, and when the user returns. This records context only; it does not identify which other app was opened and does not pause/block apps.
+- Ambient audio is stopped when the focus session is stopped and saved. Browser/Android background audio may be suspended by device policies.
+- Strict Focus Shield app blocking with a 30-second emergency override remains planned for a separate native Android companion; it is not implemented by this PWA update.
+- Preserved localStorage key disciplineOS_v1 and existing records. Cache updated to discipline-os-v18. Backup export appVersion and filename updated to 2.9.0.

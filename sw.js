@@ -1,4 +1,4 @@
-const CACHE_NAME = 'discipline-os-v18';
+const CACHE_NAME = 'discipline-os-v20';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
